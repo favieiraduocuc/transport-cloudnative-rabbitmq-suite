@@ -1,0 +1,20 @@
+version: "3.9"
+
+services:
+  transport-bff:
+    build: .
+    container_name: transport-bff
+    ports:
+      - "8080:8080"
+    environment:
+      # OJO: "db_high" es el alias que viene en tu tnsnames.ora dentro del wallet (cámbialo si tu alias es otro)
+      DB_URL: "jdbc:oracle:thin:@db_high?TNS_ADMIN=/opt/oracle/wallet"
+      DB_USERNAME: "ADMIN"
+      DB_PASSWORD: "CAMBIAR_ESTO"
+      CORS_ALLOWED_ORIGINS: "http://localhost:4200"
+      IDAAS_JWK_SET_URI: "https://example.invalid/keys"
+      # opcional: si prefieres, también puedes setear TNS_ADMIN acá
+      TNS_ADMIN: "/opt/oracle/wallet"
+    volumes:
+      # Copia tu wallet (carpeta descomprimida) al mismo nivel del proyecto: ./wallet
+      - ./wallet:/opt/oracle/wallet:ro

@@ -1,0 +1,12 @@
+nl23grkkgipbbn8q_high = (description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.sa-santiago-1.oraclecloud.com))(connect_data=(service_name=g35186e04d21dc7_nl23grkkgipbbn8q_high.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))
+
+nl23grkkgipbbn8q_medium = (description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.sa-santiago-1.oraclecloud.com))(connect_data=(service_name=g35186e04d21dc7_nl23grkkgipbbn8q_medium.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))
+
+nl23grkkgipbbn8q_low = (description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.sa-santiago-1.oraclecloud.com))(connect_data=(service_name=g35186e04d21dc7_nl23grkkgipbbn8q_low.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))
+
+nl23grkkgipbbn8q_tp = (description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.sa-santiago-1.oraclecloud.com))(connect_data=(service_name=g35186e04d21dc7_nl23grkkgipbbn8q_tp.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))
+
+nl23grkkgipbbn8q_tpurgent = (description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.sa-santiago-1.oraclecloud.com))(connect_data=(service_name=g35186e04d21dc7_nl23grkkgipbbn8q_tpurgent.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))
+
+
+

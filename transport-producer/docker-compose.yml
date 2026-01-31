@@ -1,0 +1,39 @@
+version: "3.8"
+
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: cloudnative-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+
+  transport-bff:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: transport-bff
+    depends_on:
+      - rabbitmq
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: local
+      RABBIT_HOST: rabbitmq
+      RABBIT_PORT: 5672
+      RABBIT_USER: guest
+      RABBIT_PASS: guest
+
+    # --- Si quieres Oracle ADB Wallet en PROD ---
+    # environment:
+    #   SPRING_PROFILES_ACTIVE: prod
+    #   ADB_TNS_NAME: nl23grkkgipbbn8q_high
+    #   TNS_ADMIN: /app/wallet
+    #   DB_USERNAME: ADMIN
+    #   DB_PASSWORD: CloudNative001
+    #   FLYWAY_ENABLED: "false"
+    # volumes:
+    #   - ./wallet:/app/wallet:ro

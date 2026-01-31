@@ -1,0 +1,36 @@
+1.- para probar mqrabbit con simulator crear estos tres vehicules
+curl -X POST "http://localhost:8080/api/vehicles" -H "Content-Type: application/json" -d "{\"plate\":\"AA-BB-33\",\"lineName\":\"L1\",\"status\":\"IN_SERVICE\",\"latitude\":-33.4489,\"longitude\":-70.6693}"
+
+curl -X POST "http://localhost:8080/api/vehicles" -H "Content-Type: application/json" -d "{\"plate\":\"CC-DD-44\",\"lineName\":\"L2\",\"status\":\"IN_SERVICE\",\"latitude\":-33.4520,\"longitude\":-70.6600}"
+
+curl -X POST "http://localhost:8080/api/vehicles" -H "Content-Type: application/json" -d "{\"plate\":\"EE-FF-55\",\"lineName\":\"L1\",\"status\":\"MAINTENANCE\",\"latitude\":-33.4400,\"longitude\":-70.6500}"
+
+sacar ID 
+
+curl -X GET "http://localhost:8080/api/vehicles"
+
+loop de prueba pero en windows 
+
+for /L %i in (1,1,5) do @curl -s -X PUT "http://localhost:8080/api/vehicles/1" -H "Content-Type: application/json" -d "{\"plate\":\"AA-BB-33\",\"lineName\":\"L1\",\"status\":\"IN_SERVICE\",\"latitude\":-33.44%i,\"longitude\":-70.66%i}" & @echo. & timeout /t 2 >nul
+
+BASH 
+
+for i in {1..10}; do
+  curl -s -X PUT "http://<IP_EC2>:8080/api/vehicles/1" \
+    -H "Content-Type: application/json" \
+    -d "{\"plate\":\"AA-BB-33\",\"lineName\":\"L1\",\"status\":\"IN_SERVICE\",\"latitude\":-33.44$i,\"longitude\":-70.66$i}"
+  echo "Update $i enviado"
+  sleep 2
+done
+
+
+levantar mq rabbit 
+
+docker run -d \
+  --hostname rabbitmq \
+  --name rabbitmq \
+  -p 5672:5672 \
+  -p 15672:15672 \
+  rabbitmq:3-management
+
+
