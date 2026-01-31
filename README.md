@@ -2,8 +2,8 @@
 
 Este paquete incluye **3 contenedores**:
 - **rabbitmq** (broker + management UI)
-- **transport-producer** (tu servicio adaptado como **producer**)
-- **cloudnative-consumer** (servicio **consumer** que recibe y procesa eventos)
+- **transport-producer** ( servicio adaptado como **producer**)
+- **cloudnative-consumer* (servicio **consumer** que recibe y procesa eventos)
 
 ## Requisitos
 - Docker Desktop / Docker Engine
